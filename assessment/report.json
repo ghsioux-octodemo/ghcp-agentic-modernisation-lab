@@ -1,0 +1,1010 @@
+{
+  "version": "1.0.0",
+  "producer": "Java AppCAT CLI",
+  "metadata": {
+    "analysisStartTime": "2026-12-10T09:46:17.986055Z",
+    "analysisEndTime": "2026-12-10T09:47:08.703207Z",
+    "status": "completed",
+    "privacyMode": "Protected",
+    "privacyModeHelpUrl": "https://aka.ms/appmod-privacy-mode",
+    "targetIds": [
+      "azure-aks",
+      "azure-appservice",
+      "azure-container-apps"
+    ],
+    "targetDisplayNames": [
+      "Azure Kubernetes Service",
+      "Azure App Service",
+      "Azure Container Apps"
+    ],
+    "capabilities": [
+      "openjdk25"
+    ],
+    "os": [
+      "windows",
+      "linux"
+    ],
+    "id": "20261210094602",
+    "name": "Report_20261210094602",
+    "domains": [
+      "java-upgrade",
+      "security"
+    ],
+    "mode": "issue-only",
+    "minimumCveSeverity": "high",
+    "cveScanScope": "direct"
+  },
+  "summary": {
+    "totalProjects": 1,
+    "totalIssues": 10,
+    "totalIncidents": 18,
+    "totalEffort": 108,
+    "charts": {
+      "severity": {
+        "mandatory": 8,
+        "optional": 6,
+        "potential": 4,
+        "information": 0
+      },
+      "category": {
+        "containerization": 1,
+        "framework-upgrade": 6,
+        "jakarta-migration": 1,
+        "java-version-upgrade": 5,
+        "local-credential": 1,
+        "local-resource-access": 1,
+        "remote-communication": 1,
+        "spring-migration": 2
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": ".",
+      "issues": 10,
+      "storyPoints": 108,
+      "properties": {
+        "appName": "order-service",
+        "jdkVersion": "8",
+        "frameworks": [
+          "Spring Boot",
+          "Spring",
+          "React"
+        ],
+        "languages": [
+          "Java",
+          "JavaScript"
+        ],
+        "tools": [
+          "Maven",
+          "NodeJs"
+        ]
+      },
+      "incidents": [
+        {
+          "ruleId": "spring-framework-version-01000",
+          "incidentId": "901515be-2d5f-47f2-9fb6-22339f7e3cac",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 33,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-appservice": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-container-apps": {
+              "effort": 8,
+              "severity": "mandatory"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "spring-framework-version-01000",
+          "incidentId": "e152eaea-dc73-4a1e-ba17-9de6571ca84d",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 29,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-appservice": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-container-apps": {
+              "effort": 8,
+              "severity": "mandatory"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "azure-password-01000",
+          "incidentId": "90927dc7-a195-4cbb-8d87-2d07bf11ef7d",
+          "location": "src/main/resources/application.properties",
+          "locationKind": "File",
+          "line": 4,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 3,
+              "severity": "potential"
+            },
+            "azure-appservice": {
+              "effort": 3,
+              "severity": "potential"
+            },
+            "azure-container-apps": {
+              "effort": 3,
+              "severity": "potential"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "azure-java-version-02000",
+          "incidentId": "821d1faa-d234-4246-a42c-496f25a0d679",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 20,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 8,
+              "severity": "optional"
+            },
+            "azure-appservice": {
+              "effort": 8,
+              "severity": "optional"
+            },
+            "azure-container-apps": {
+              "effort": 8,
+              "severity": "optional"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "azure-java-version-02000",
+          "incidentId": "9043a88b-7907-4fd5-b104-dc144a0dd5f0",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 21,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 8,
+              "severity": "optional"
+            },
+            "azure-appservice": {
+              "effort": 8,
+              "severity": "optional"
+            },
+            "azure-container-apps": {
+              "effort": 8,
+              "severity": "optional"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "azure-java-version-02000",
+          "incidentId": "eeaf0f56-c782-4a54-9e26-b437291040cd",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 22,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 8,
+              "severity": "optional"
+            },
+            "azure-appservice": {
+              "effort": 8,
+              "severity": "optional"
+            },
+            "azure-container-apps": {
+              "effort": 8,
+              "severity": "optional"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "azure-java-version-02000",
+          "incidentId": "dd387b11-bd3e-4002-84ba-5b78c6ad1973",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 85,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 8,
+              "severity": "optional"
+            },
+            "azure-appservice": {
+              "effort": 8,
+              "severity": "optional"
+            },
+            "azure-container-apps": {
+              "effort": 8,
+              "severity": "optional"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "azure-java-version-02000",
+          "incidentId": "d235337e-c34b-462d-b44f-d6be88899e68",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 86,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 8,
+              "severity": "optional"
+            },
+            "azure-appservice": {
+              "effort": 8,
+              "severity": "optional"
+            },
+            "azure-container-apps": {
+              "effort": 8,
+              "severity": "optional"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "spring-boot-to-azure-port-01000",
+          "incidentId": "4348451d-e79e-448a-972f-5bea5d0ea63f",
+          "location": "src/main/resources/application.properties",
+          "locationKind": "File",
+          "line": 11,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 1,
+              "severity": "potential"
+            },
+            "azure-appservice": {
+              "effort": 1,
+              "severity": "potential"
+            },
+            "azure-container-apps": {
+              "effort": 1,
+              "severity": "potential"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "spring-boot-to-azure-restricted-config-01000",
+          "incidentId": "87caefc3-50f3-4c69-8fea-92ccd25c4561",
+          "location": "src/main/resources/application.properties",
+          "locationKind": "File",
+          "line": 11,
+          "column": 0,
+          "targets": {
+            "azure-container-apps": {
+              "effort": 2,
+              "severity": "potential"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "spring-boot-to-azure-spring-boot-version-01000",
+          "incidentId": "98d7ca35-5ee5-44d2-9936-e45337748958",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 61,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-appservice": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-container-apps": {
+              "effort": 8,
+              "severity": "mandatory"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "spring-boot-to-azure-spring-boot-version-01000",
+          "incidentId": "8c0973e7-d7c2-48d5-8338-29a2a0f0bec6",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 33,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-appservice": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-container-apps": {
+              "effort": 8,
+              "severity": "mandatory"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "spring-boot-to-azure-spring-boot-version-01000",
+          "incidentId": "1aa7d9a9-0685-43a0-8dc8-66948492a1ec",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 29,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-appservice": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-container-apps": {
+              "effort": 8,
+              "severity": "mandatory"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "spring-boot-to-azure-spring-boot-version-01000",
+          "incidentId": "151ea7cc-ad77-4f57-9226-9d60a7dbafdc",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 37,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-appservice": {
+              "effort": 8,
+              "severity": "mandatory"
+            },
+            "azure-container-apps": {
+              "effort": 8,
+              "severity": "mandatory"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=azure/springboot"
+          ]
+        },
+        {
+          "ruleId": "localhost-00004",
+          "incidentId": "278e0347-0938-4a37-940c-5ef0b5e80e16",
+          "location": "src/main/resources/application.properties",
+          "locationKind": "File",
+          "line": 10,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 3,
+              "severity": "optional"
+            },
+            "azure-appservice": {
+              "effort": 3,
+              "severity": "optional"
+            },
+            "azure-container-apps": {
+              "effort": 3,
+              "severity": "optional"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=cloud-readiness"
+          ]
+        },
+        {
+          "ruleId": "jakarta-database-00002",
+          "incidentId": "754b6de9-b2cf-4252-98d8-b3d1ff52d2b4",
+          "location": "pom.xml",
+          "locationKind": "File",
+          "line": 33,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 5,
+              "severity": "potential"
+            },
+            "azure-appservice": {
+              "effort": 5,
+              "severity": "potential"
+            },
+            "azure-container-apps": {
+              "effort": 5,
+              "severity": "potential"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=cloud-readiness"
+          ]
+        },
+        {
+          "ruleId": "dockerfile-00000",
+          "incidentId": "82f745fd-6d46-44b9-8d92-c347621f5ff6",
+          "location": "",
+          "locationKind": "",
+          "targets": {
+            "azure-aks": {
+              "effort": 3,
+              "severity": "mandatory"
+            },
+            "azure-container-apps": {
+              "effort": 3,
+              "severity": "mandatory"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=cloud-readiness"
+          ]
+        },
+        {
+          "ruleId": "hardcoded-ip-address",
+          "incidentId": "d8d695c5-4c7f-4477-914e-b52db5c1daa3",
+          "location": "src/main/resources/application.properties",
+          "locationKind": "File",
+          "line": 10,
+          "column": 0,
+          "targets": {
+            "azure-aks": {
+              "effort": 3,
+              "severity": "mandatory"
+            },
+            "azure-appservice": {
+              "effort": 3,
+              "severity": "mandatory"
+            },
+            "azure-container-apps": {
+              "effort": 3,
+              "severity": "mandatory"
+            }
+          },
+          "labels": [
+            "type=violation",
+            "ruleset=discovery-rules"
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "azure-java-version-02000": {
+      "id": "azure-java-version-02000",
+      "description": "The application is not using the latest LTS Java version. It is recommended to consider upgrading to the latest LTS version to take advantage of the newest language features, performance improvements, and extended support timelines.\nUpgrading to the latest LTS version ensures your application benefits from the most recent security enhancements and a longer support lifecycle.",
+      "title": "Java Version is not the latest LTS",
+      "severity": "optional",
+      "effort": 8,
+      "labels": [
+        "target=azure-appservice",
+        "target=azure-aks",
+        "target=azure-container-apps",
+        "source",
+        "domain=java-upgrade",
+        "category=java-version-upgrade",
+        "version",
+        "os=windows",
+        "os=linux"
+      ]
+    },
+    "azure-password-01000": {
+      "id": "azure-password-01000",
+      "description": "Using clear passwords in property files is a security risk, as they can be easily compromised if the files are accessed by unauthorized individuals. To enhance the security of your application, it is recommended to employ secure credential management practices.\n\n * **Azure Key Vault**: Utilize Azure Key Vault to securely store and manage your application's passwords and other sensitive credentials. Azure Key Vault provides a centralized and highly secure location for storing secrets, keys, and certificates.\n\n * **Passwordless connections**: You can provide an additional layer of security and convenience for accessing resources in Azure by eliminating the need for passwords. This way you can reduce the risk of password-related vulnerabilities, such as weak passwords or password theft.",
+      "title": "Password found in configuration file",
+      "severity": "potential",
+      "effort": 3,
+      "links": [
+        {
+          "url": "https://learn.microsoft.com/azure/key-vault",
+          "title": "Azure Key Vault documentation"
+        },
+        {
+          "url": "https://learn.microsoft.com/azure/developer/intro/passwordless-overview",
+          "title": "Passwordless connections for Azure services"
+        },
+        {
+          "url": "https://learn.microsoft.com/azure/developer/java/migration/migrate-spring-boot-to-azure-container-apps#inventory-configuration-sources-and-secrets",
+          "title": "Password found in configuration file"
+        },
+        {
+          "url": "https://docs.microsoft.com/azure/developer/java/spring-framework/configure-spring-boot-starter-java-app-with-azure-key-vault",
+          "title": "Read a secret from Azure Key Vault in a Spring Boot application"
+        },
+        {
+          "url": "https://search.maven.org/artifact/com.azure.spring/azure-spring-boot-starter-keyvault-secrets",
+          "title": "Azure Spring Boot Starter for Azure Key Vault Secrets"
+        }
+      ],
+      "labels": [
+        "source",
+        "target=azure-appservice",
+        "target=azure-aks",
+        "target=azure-container-apps",
+        "domain=cloud-readiness",
+        "category=local-credential",
+        "password",
+        "security",
+        "os=windows",
+        "os=linux"
+      ]
+    },
+    "dockerfile-00000": {
+      "id": "dockerfile-00000",
+      "description": "No Dockerfile was found in the project. This suggests the application may not yet be containerized. \nConsider creating a Dockerfile to enable container-based replatforming to Azure services such as Azure Container Apps or AKS.",
+      "title": "No Dockerfile found",
+      "severity": "mandatory",
+      "effort": 3,
+      "links": [
+        {
+          "url": "https://www.baeldung.com/java-dockerize-app",
+          "title": "Dockerizing a Java Application"
+        }
+      ],
+      "labels": [
+        "target=azure-aks",
+        "target=azure-container-apps",
+        "capability=containerization",
+        "source",
+        "domain=cloud-readiness",
+        "category=containerization",
+        "containerization",
+        "os=windows",
+        "os=linux"
+      ]
+    },
+    "hardcoded-ip-address": {
+      "id": "hardcoded-ip-address",
+      "description": "When migrating environments, hard-coded IP addresses may need to be modified or eliminated.",
+      "title": "Hardcoded IP Address",
+      "severity": "mandatory",
+      "effort": 3,
+      "labels": [
+        "source",
+        "target=azure-aks",
+        "target=azure-container-apps",
+        "target=azure-appservice",
+        "capability=containerization",
+        "domain=cloud-readiness",
+        "category=remote-communication",
+        "containerization",
+        "os=windows",
+        "os=linux",
+        "discovery"
+      ]
+    },
+    "jakarta-database-00002": {
+      "id": "jakarta-database-00002",
+      "description": "The application depends on **Jakarta Persistence (JPA)** APIs (`jakarta.persistence.*` or legacy `javax.persistence.*`), which are used for object-relational mapping (ORM) and database interaction in Jakarta EE or Java EE applications.\n\nWhen migrating to Azure:\n- Ensure that the database connection, JPA provider (e.g., Hibernate, EclipseLink), and dialect are compatible with your target Azure database service.\n- Recommended database services include **Azure Database for PostgreSQL**, **Azure Database for MySQL**, or **Azure SQL Database**.\n- For containerized deployments, these JPA-based applications can run on **Azure Kubernetes Service (AKS)** or **Azure App Service for Linux/Windows**.\n- If using **Spring Data JPA**, verify that connection pool settings and environment variables are properly configured for the cloud environment.\n- Consider leveraging **Azure Key Vault** for secure storage of database credentials and connection strings.",
+      "title": "Detects usage of Jakarta Persistence (JPA) APIs",
+      "severity": "potential",
+      "effort": 5,
+      "links": [
+        {
+          "url": "https://jakarta.ee/specifications/persistence/",
+          "title": "Jakarta Persistence Specification"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-stores-getting-started#common-database-scenarios",
+          "title": "Prepare to choose a data store in Azure"
+        }
+      ],
+      "labels": [
+        "source=java",
+        "source=java-ee",
+        "target=azure-aks",
+        "target=azure-container-apps",
+        "target=azure-appservice",
+        "domain=cloud-readiness",
+        "category=jakarta-migration",
+        "os=windows",
+        "os=linux"
+      ]
+    },
+    "localhost-00004": {
+      "id": "localhost-00004",
+      "description": "The app is trying to use localhost, please try to migrate the resource to cloud",
+      "title": "Localhost Usage",
+      "severity": "optional",
+      "effort": 3,
+      "labels": [
+        "target=azure-aks",
+        "target=azure-container-apps",
+        "target=azure-appservice",
+        "capability=containerization",
+        "source",
+        "domain=cloud-readiness",
+        "category=local-resource-access",
+        "localhost",
+        "containerization",
+        "os=windows",
+        "os=linux"
+      ]
+    },
+    "spring-boot-to-azure-port-01000": {
+      "id": "spring-boot-to-azure-port-01000",
+      "description": "The application is setting the server port. To migrate a Java application that sets the server port to Azure Container Apps:\n\n * **Azure Container Apps allows you to expose port according to your Azure Container Apps resource configuration. For instance, a Spring Boot application listens to port of 8080 by default, but it can be set with server.port or environment variable SERVER_PORT as you need.",
+      "title": "Server port configuration found",
+      "severity": "potential",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://learn.microsoft.com/azure/developer/java/migration/migrate-spring-boot-to-azure-container-apps#identify-any-clients-relying-on-a-non-standard-port",
+          "title": "Identify any clients relying on a non-standard port"
+        }
+      ],
+      "labels": [
+        "source=springboot",
+        "target=azure-aks",
+        "target=azure-appservice",
+        "target=azure-container-apps",
+        "domain=cloud-readiness",
+        "category=spring-migration",
+        "port",
+        "server port",
+        "os=windows",
+        "os=linux"
+      ]
+    },
+    "spring-boot-to-azure-restricted-config-01000": {
+      "id": "spring-boot-to-azure-restricted-config-01000",
+      "description": "The application uses restricted configurations for Azure Container Apps.\n These properties can be automatically injected into your application environment by Azure Container Apps to access managed Config Server and managed Eureka Server.\n Please remove them from your application, including configuration files, config server files, command line parameters, Java system attributes, and environment variables.\n\n If configured in **configuration files**: they will be ignored and overrided by Azure Container Apps.\n \n If configured in **Config Server files**, **command line parameters**, **Java system attribute**, **environment variable**: they need to be removed or you might experience conflicts and unexpected behavior.",
+      "title": "Restricted configurations found",
+      "severity": "potential",
+      "effort": 2,
+      "links": [
+        {
+          "url": "https://learn.microsoft.com/azure/developer/java/migration/migrate-spring-cloud-to-azure-container-apps#remove-restricted-configurations",
+          "title": "Migrate Spring Boot applications to Azure Container Apps - Remove restricted configurations"
+        },
+        {
+          "url": "https://learn.microsoft.com/azure/container-apps/java-config-server?tabs=azure-cli",
+          "title": "Connect to a managed Config Server for Spring in Azure Container Apps"
+        },
+        {
+          "url": "https://learn.microsoft.com/azure/container-apps/java-eureka-server?tabs=azure-cli",
+          "title": "Connect to a managed Eureka Server for Spring in Azure Container Apps"
+        }
+      ],
+      "labels": [
+        "target=azure-container-apps",
+        "source=springboot",
+        "domain=cloud-readiness",
+        "category=spring-migration",
+        "os=windows",
+        "os=linux"
+      ]
+    },
+    "spring-boot-to-azure-spring-boot-version-01000": {
+      "id": "spring-boot-to-azure-spring-boot-version-01000",
+      "description": "The application is using a Spring Boot version that has reached its End of OSS Support.\nWith the officially supported new versions from Spring, you can get the best experience. Here are some steps you can take to update your application to the latest version of Spring Boot:\n\n* Choose a **supported Spring Boot version**: Check out Spring Boot Support Versions and determine the most suitable supported Spring Boot version.\n\n* **Update Spring Boot version**: Update the Spring Boot version of your application. There are automated tools like Rewrite to help you with the migration.\n\n* **Address code compatibility**: Review your application's codebase for any potential compatibility issues with the target Spring Boot version. Update deprecated APIs or features, address any language or library changes, and ensure that your code follows best practices and standards.\n\n* **Test thoroughly**: Execute a comprehensive testing process to verify the compatibility and functionality of your application with the new Spring Boot version. Perform unit tests, integration tests, and system tests to validate that all components and dependencies work as expected.",
+      "title": "Spring Boot Version Has Reached the End of OSS Support",
+      "severity": "mandatory",
+      "effort": 8,
+      "links": [
+        {
+          "url": "https://learn.microsoft.com/azure/developer/java/migration/migrate-spring-boot-to-azure-container-apps",
+          "title": "Migrate Spring Boot applications to Azure Container Apps"
+        },
+        {
+          "url": "https://learn.microsoft.com/azure/container-apps/java-microservice-get-started?tabs=azure-cli",
+          "title": "Launch your first Java microservice application with managed Java components in Azure Container Apps"
+        },
+        {
+          "url": "https://spring.io/projects/spring-boot/#support",
+          "title": "Spring Boot Supported Versions"
+        },
+        {
+          "url": "https://github.com/spring-projects/spring-boot/wiki/Supported-Versions",
+          "title": "Spring Boot Support Policy"
+        }
+      ],
+      "labels": [
+        "source=springboot",
+        "target=azure-appservice",
+        "target=azure-aks",
+        "target=azure-container-apps",
+        "domain=java-upgrade",
+        "category=framework-upgrade",
+        "version",
+        "os=windows",
+        "os=linux"
+      ]
+    },
+    "spring-framework-version-01000": {
+      "id": "spring-framework-version-01000",
+      "description": "Your application is using a Spring Framework version that has reached its End of OSS Support.\nUpgrading to a supported version ensures better performance, security, and compatibility with modern tools.\n  1. Pick a Supported Version: Review the Spring Framework support policy and choose an actively supported version.\n  2. Update Your Project: Change the Spring Framework version in your pom.xml or build.gradle.\n  3. Fix Compatibility Issues: Update deprecated code, replace removed features, and ensure dependencies are compatible with the new Spring Framework version.\n  4. Thoroughly Test: Run unit, integration, and end-to-end tests to make sure everything still works after the upgrade.",
+      "title": "Spring Framework Version Has Reached the End of OSS Support",
+      "severity": "mandatory",
+      "effort": 8,
+      "links": [
+        {
+          "url": "https://spring.io/projects/spring-framework#support",
+          "title": "Spring Framework Supported Versions"
+        },
+        {
+          "url": "https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-Versions",
+          "title": "Spring Framework Support Policy"
+        }
+      ],
+      "labels": [
+        "source=spring",
+        "target=azure-appservice",
+        "target=azure-aks",
+        "target=azure-container-apps",
+        "domain=java-upgrade",
+        "category=framework-upgrade",
+        "version",
+        "os=windows",
+        "os=linux"
+      ]
+    }
+  },
+  "security": [
+    {
+      "id": "cve-known-vulnerabilities::211f2dfe0629",
+      "title": "Apache Log4j 1 to Log4j 2 bridge: silent log event loss in Log4j1XmlLayout due to unescaped XML 1.0 forbidden characters",
+      "category": "cve-known-vulnerabilities",
+      "severity": "potential",
+      "description": "https://github.com/advisories/GHSA-h383-gmxw-35v2 (medium); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.7, < 2.25.4; first patched version 2.25.4",
+      "evidence": {
+        "files": [
+          "pom.xml"
+        ],
+        "explanation": "https://github.com/advisories/GHSA-h383-gmxw-35v2 (medium); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.7, < 2.25.4; first patched version 2.25.4"
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cve-known-vulnerabilities::9d3957291a8d",
+      "title": "Apache Log4j Core: Silent log event loss in XmlLayout due to unescaped XML 1.0 forbidden characters",
+      "category": "cve-known-vulnerabilities",
+      "severity": "potential",
+      "description": "https://github.com/advisories/GHSA-3pxv-7cmr-fjr4 (medium); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.0-alpha1, < 2.25.4; first patched version 2.25.4",
+      "evidence": {
+        "files": [
+          "pom.xml"
+        ],
+        "explanation": "https://github.com/advisories/GHSA-3pxv-7cmr-fjr4 (medium); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.0-alpha1, < 2.25.4; first patched version 2.25.4"
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cve-known-vulnerabilities::80d4a78e03b5",
+      "title": "Apache Log4j Core: `verifyHostName` attribute silently ignored in TLS configuration",
+      "category": "cve-known-vulnerabilities",
+      "severity": "potential",
+      "description": "https://github.com/advisories/GHSA-6hg6-v5c8-fphq (medium); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.12.0, < 2.25.4; first patched version 2.25.4",
+      "evidence": {
+        "files": [
+          "pom.xml"
+        ],
+        "explanation": "https://github.com/advisories/GHSA-6hg6-v5c8-fphq (medium); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.12.0, < 2.25.4; first patched version 2.25.4"
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cve-known-vulnerabilities::c5b5cfd54ca3",
+      "title": "Apache Log4j does not verify the TLS hostname in its Socket Appender",
+      "category": "cve-known-vulnerabilities",
+      "severity": "potential",
+      "description": "https://github.com/advisories/GHSA-vc5p-v9hr-52mj (medium); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.0-beta9, < 2.25.3; first patched version 2.25.3",
+      "evidence": {
+        "files": [
+          "pom.xml"
+        ],
+        "explanation": "https://github.com/advisories/GHSA-vc5p-v9hr-52mj (medium); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.0-beta9, < 2.25.3; first patched version 2.25.3"
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cve-known-vulnerabilities::260ffcd31646",
+      "title": "Password exposure in H2 Database ",
+      "category": "cve-known-vulnerabilities",
+      "severity": "mandatory",
+      "description": "https://github.com/advisories/GHSA-22wj-vf5f-wrvj (high); com.h2database:h2:2.1.214 is in vulnerable range >= 1.4.198, < 2.2.220; first patched version 2.2.220",
+      "evidence": {
+        "files": [
+          "pom.xml"
+        ],
+        "explanation": "https://github.com/advisories/GHSA-22wj-vf5f-wrvj (high); com.h2database:h2:2.1.214 is in vulnerable range >= 1.4.198, < 2.2.220; first patched version 2.2.220"
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cve-known-vulnerabilities::35ad0a23d3cc",
+      "title": "Arbitrary code execution in Apache Commons Text",
+      "category": "cve-known-vulnerabilities",
+      "severity": "mandatory",
+      "description": "https://github.com/advisories/GHSA-599f-7c49-w659 (critical); org.apache.commons:commons-text:1.9 is in vulnerable range >= 1.5, < 1.10.0; first patched version 1.10.0",
+      "evidence": {
+        "files": [
+          "pom.xml"
+        ],
+        "explanation": "https://github.com/advisories/GHSA-599f-7c49-w659 (critical); org.apache.commons:commons-text:1.9 is in vulnerable range >= 1.5, < 1.10.0; first patched version 1.10.0"
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cve-known-vulnerabilities::16b13cb75895",
+      "title": "Improper Input Validation and Injection in Apache Log4j2",
+      "category": "cve-known-vulnerabilities",
+      "severity": "potential",
+      "description": "https://github.com/advisories/GHSA-8489-44mv-ggj8 (medium); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.13.0, < 2.17.1; first patched version 2.17.1",
+      "evidence": {
+        "files": [
+          "pom.xml"
+        ],
+        "explanation": "https://github.com/advisories/GHSA-8489-44mv-ggj8 (medium); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.13.0, < 2.17.1; first patched version 2.17.1"
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cve-known-vulnerabilities::526e8aee9421",
+      "title": "Apache Log4j2 vulnerable to Improper Input Validation and Uncontrolled Recursion",
+      "category": "cve-known-vulnerabilities",
+      "severity": "mandatory",
+      "description": "https://github.com/advisories/GHSA-p6xc-xr62-6r2g (high); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.13.0, < 2.17.0; first patched version 2.17.0",
+      "evidence": {
+        "files": [
+          "pom.xml"
+        ],
+        "explanation": "https://github.com/advisories/GHSA-p6xc-xr62-6r2g (high); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.13.0, < 2.17.0; first patched version 2.17.0"
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cve-known-vulnerabilities::837012de1cb7",
+      "title": "Incomplete fix for Apache Log4j vulnerability",
+      "category": "cve-known-vulnerabilities",
+      "severity": "mandatory",
+      "description": "https://github.com/advisories/GHSA-7rjr-3q55-vv33 (critical); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.13.0, < 2.16.0; first patched version 2.16.0",
+      "evidence": {
+        "files": [
+          "pom.xml"
+        ],
+        "explanation": "https://github.com/advisories/GHSA-7rjr-3q55-vv33 (critical); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.13.0, < 2.16.0; first patched version 2.16.0"
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cve-known-vulnerabilities::354668e8b998",
+      "title": "Remote code injection in Log4j",
+      "category": "cve-known-vulnerabilities",
+      "severity": "mandatory",
+      "description": "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q (critical); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.13.0, < 2.15.0; first patched version 2.15.0",
+      "evidence": {
+        "files": [
+          "pom.xml"
+        ],
+        "explanation": "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q (critical); org.apache.logging.log4j:log4j-core:2.14.1 is in vulnerable range >= 2.13.0, < 2.15.0; first patched version 2.15.0"
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cwe-code-quality::2e99dbca2862",
+      "title": "Use of Obsolete Function",
+      "category": "cwe-code-quality",
+      "severity": "potential",
+      "description": "WebConfig (line 13) extends the deprecated Spring class WebMvcConfigurerAdapter (deprecated since Spring 5.0, removed in Spring 6).",
+      "evidence": {
+        "files": [
+          "src/main/java/com/contoso/demo/orderservice/config/WebConfig.java"
+        ],
+        "explanation": "WebConfig (line 13) extends the deprecated Spring class WebMvcConfigurerAdapter (deprecated since Spring 5.0, removed in Spring 6)."
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cwe-credentials-secrets::cbf313b4f6bd",
+      "title": "Use of Hard-coded Password",
+      "category": "cwe-credentials-secrets",
+      "severity": "potential",
+      "description": "application.properties lines 3-4 hard-code the datasource password (empty) for user 'sa'; the same credentials also give access to the enabled H2 console (line 8).",
+      "evidence": {
+        "files": [
+          "src/main/resources/application.properties"
+        ],
+        "explanation": "application.properties lines 3-4 hard-code the datasource password (empty) for user 'sa'; the same credentials also give access to the enabled H2 console (line 8)."
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cwe-credentials-secrets::a82c7efa2eb6",
+      "title": "Incorrect Permission Assignment for Critical Resource",
+      "category": "cwe-credentials-secrets",
+      "severity": "potential",
+      "description": "WebConfig.addCorsMappings (lines 17-19) allows any origin ('*') to call GET/POST/PATCH on /api/**, so pages from any site can read and modify orders through a user's browser.",
+      "evidence": {
+        "files": [
+          "src/main/java/com/contoso/demo/orderservice/config/WebConfig.java"
+        ],
+        "explanation": "WebConfig.addCorsMappings (lines 17-19) allows any origin ('*') to call GET/POST/PATCH on /api/**, so pages from any site can read and modify orders through a user's browser."
+      },
+      "storyPoint": 0
+    },
+    {
+      "id": "cwe-credentials-secrets::bcb937912b3d",
+      "title": "Use of Hard-coded Credentials",
+      "category": "cwe-credentials-secrets",
+      "severity": "potential",
+      "description": "application.properties lines 3-4 hard-code datasource credentials (spring.datasource.username=sa, empty spring.datasource.password) instead of externalizing them.",
+      "evidence": {
+        "files": [
+          "src/main/resources/application.properties"
+        ],
+        "explanation": "application.properties lines 3-4 hard-code datasource credentials (spring.datasource.username=sa, empty spring.datasource.password) instead of externalizing them."
+      },
+      "storyPoint": 0
+    }
+  ]
+}
