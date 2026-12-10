@@ -21,6 +21,8 @@
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Patched in-memory H2 driver (report floor 2.2.220); matches Spring Boot 3.5 managed version -->
+        <h2.version>2.3.232</h2.version>
     </properties>
 
     <dependencies>
@@ -40,20 +42,6 @@
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
-        </dependency>
-
-        
-        <!-- Intentionally pinned to a vulnerable version for CVE remediation exercises. Do not use in production. -->
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-core</artifactId>
-            <version>2.14.1</version>
-        </dependency>
-        
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-text</artifactId>
-            <version>1.9</version>
         </dependency>
 
         <dependency>
