@@ -6,8 +6,8 @@ A small Spring Boot REST API for managing customer orders, paired with a lightwe
 
 | Layer      | Technology                                  |
 | ---------- | ------------------------------------------- |
-| Language   | Java 8                                       |
-| Framework  | Spring Boot 2.7.18 (Web, Data JPA, Validation) |
+| Language   | Java 25                                      |
+| Framework  | Spring Boot 3.5.16 (Web, Data JPA, Validation) |
 | Database   | H2 (in-memory)                               |
 | Build      | Maven                                         |
 | Frontend   | React 18 + Vite 5                            |
@@ -30,7 +30,7 @@ frontend/                   # React + Vite UI
 
 ## Prerequisites
 
-- JDK 17+ and Maven 3.6+ (the build currently targets Java 8 for the initial modernization baseline)
+- JDK 25 and Maven 3.6.3+
 - Node.js 18+ (for the frontend)
 
 ## Running the Backend
@@ -39,7 +39,7 @@ frontend/                   # React + Vite UI
 mvn spring-boot:run
 ```
 
-The API starts on **http://localhost:8080**. An in-memory H2 database is seeded with sample orders on startup, and the H2 console is available at http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:orders`, user `sa`, no password).
+The API starts on **http://localhost:8080**. An in-memory H2 database is seeded with sample orders on startup. Datasource credentials are not stored in shared config; supply them via the `ORDER_DB_USERNAME` / `ORDER_DB_PASSWORD` environment variables (when unset, Spring Boot's embedded-H2 default is used). The H2 console is disabled by default; for local debugging only, start with `--spring.h2.console.enabled=true` (JDBC URL `jdbc:h2:mem:orders`). The API does not grant CORS access to other origins; the Vite dev server reaches it through its same-origin `/api` proxy.
 
 To build a runnable JAR:
 
