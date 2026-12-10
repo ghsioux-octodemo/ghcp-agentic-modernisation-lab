@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "node .github/hooks/scripts/guardModernizeDelegation.mjs --cli-global",
+        "cwd": ".",
+        "timeoutSec": 5
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "bash": "node .github/hooks/scripts/guardModernizeDelegation.mjs --cli-global --post",
+        "cwd": ".",
+        "timeoutSec": 5
+      }
+    ]
+  }
+}
