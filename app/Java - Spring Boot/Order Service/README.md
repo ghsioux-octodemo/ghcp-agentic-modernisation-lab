@@ -39,7 +39,7 @@ frontend/                   # React + Vite UI
 mvn spring-boot:run
 ```
 
-The API starts on **http://localhost:8080**. An in-memory H2 database is seeded with sample orders on startup, and the H2 console is available at http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:orders`, user `sa`, no password).
+The API starts on **http://localhost:8080**. An in-memory H2 database is seeded with sample orders on startup. Datasource credentials are not stored in shared config; supply them via the `ORDER_DB_USERNAME` / `ORDER_DB_PASSWORD` environment variables (when unset, Spring Boot's embedded-H2 default is used). The H2 console is disabled by default; for local debugging only, start with `--spring.h2.console.enabled=true` (JDBC URL `jdbc:h2:mem:orders`). The API does not grant CORS access to other origins; the Vite dev server reaches it through its same-origin `/api` proxy.
 
 To build a runnable JAR:
 
