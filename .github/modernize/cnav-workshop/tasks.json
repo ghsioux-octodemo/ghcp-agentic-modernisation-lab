@@ -1,0 +1,39 @@
+{
+  "$schema": "tasks-schema.json",
+  "description": "Order Service modernization plan. Assessment: assessment/report.json at 40381a596d0082efdcdb2ad2bd13a26b4a514da9. Run future commands from app/Java - Spring Boot/Order Service/. Execution requires separate authorization.",
+  "metadata": {
+    "planName": "cnav-workshop",
+    "projectName": "Order Service",
+    "language": "java",
+    "createdAt": "2026-12-10T10:09:04Z",
+    "version": "1.0"
+  },
+  "tasks": [
+    {
+      "id": "001-upgrade-order-service",
+      "type": "upgrade",
+      "description": "Migrate Order Service from Java 8 and Spring Boot 2.7.18 to Java 25 and Spring Boot 3.5.x. Addresses the Java LTS, Spring Boot and Framework support, Jakarta persistence and validation, obsolete MVC API, and initial dependency advisory findings.",
+      "reason": "A patched dependency baseline and a Java 17 checkpoint separate CVE, framework, and toolchain regressions.",
+      "requirements": "Gate 0: on the working JDK 21, keep the Java 8 compiler target, capture mvn -version, the effective POM, dependency tree and test counts, and pass mvn clean verify and the local smoke flow. Gate 1: before changing the toolchain or framework, remove unused Log4j Core and Commons Text if verified safe or patch them; patch the resolved in-memory H2 driver. If retained, the report floors are Log4j Core 2.25.4, Commons Text 1.10.0 and H2 2.2.220; confirm the resolved graph and current advisories. Pass mvn clean verify with seed data and JPA behavior intact. Stop for a sequencing decision if a safe H2 patch blocks the Boot 2.7 baseline. Gate 2: align the Maven JVM and compiler release to Java 17 while keeping Boot 2.7.18; verify both versions, remove conflicting Java 8 overrides and pass mvn clean verify. Gate 3: on Java 17 choose a pinned Boot 3.5.x patch supporting Java 25, use its Spring Framework 6.2.x dependency management, move affected javax persistence and validation APIs to jakarta, and replace WebMvcConfigurerAdapter. Verify effective versions, run mvn clean verify and check that seeded data, validation and API responses still match the baseline. Gate 4: align Maven and compiler release to Java 25; update only incompatible build/test plugins. Verify Maven's JVM, pass mvn clean verify, confirm class-file major version 69, start the packaged JAR on JDK 25 and repeat the local smoke flow. The smoke flow covers seeded list, order create (201), customer total and status update (200), invalid input (400), and missing order (404) with the existing Vite proxy and disposable H2 data. Do not change the frontend, database type, or API contract. Stop at any failed gate.",
+      "dependencies": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "false",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "002-security-closeout",
+      "type": "security",
+      "description": "Harden the default configuration and verify the final dependency graph. Addresses the credential and password configuration findings, unrestricted CORS, and the report's direct-only advisory scan.",
+      "reason": "The upgraded dependency graph differs from the assessed graph, and framework upgrades do not remove unsafe application defaults.",
+      "requirements": "Gate 5: on Java 25 and Boot 3.5.x, externalize datasource credentials without storing secrets in shared config, disable the H2 console by default, and remove wildcard CORS while preserving the same-origin Vite proxy. Scan the resolved direct and transitive Maven dependencies. Record scope, resolved versions, advisory dispositions and any scan gaps. No report-listed vulnerable versions or unresolved high or critical findings may remain in the scanned graph. Verify default config stores no credentials or console exposure and grants no CORS access to unapproved origins. Re-run mvn clean verify from the Order Service project directory, npm test and npm run build from frontend/, and the local API/UI smoke flow from task 001. No separate integration suite or deployment.",
+      "dependencies": ["001-upgrade-order-service"],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "false",
+        "passUnitTests": "true"
+      }
+    }
+  ]
+}
